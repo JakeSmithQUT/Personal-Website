@@ -49,7 +49,7 @@
                     </table>
                     
                     <p>
-                        I spent the first two years of my career post-university working as the site Process Control Systems (PCS) engineer at two underground coal mines, both located in central QLD, Australia. After an extensive two-week handover with a couple of senior engineer colleagues, I was on my own, responsible for managing the entire mine’s control system infrastructure. As stressful as it was, this sink or swim experience accelerated my grasp not just of industrial control systems but also of the entire OT stack in a production environment. Many lessons were learned the hard way, from discovering why running an Nmap scan on an ICS environment is a bad idea, to understanding that "index out of range" errors are seen as major faults on Allen-Bradley PLCs. Yet, the number one discovery I made was about the priorities people set in environments demanding high availability from their industrial control systems.
+                        I spent the first years of my career post-university working as the site Process Control Systems (PCS) engineer at underground coal mines in Australia. After an extensive two-week handover with a couple of senior engineer colleagues, I was on my own, responsible for managing the entire mine’s control system infrastructure. As stressful as it was, this sink or swim experience accelerated my grasp not just of industrial control systems but also of the entire OT stack in a production environment. Many lessons were learned the hard way, from discovering why running an Nmap scan on an ICS environment is a bad idea, to understanding that "index out of range" errors are seen as major faults on Allen-Bradley PLCs. Yet, the number one discovery I made was about the priorities people set in environments demanding high availability from their industrial control systems.
                     </p>
                     <p>
                         In such environments, maintaining uptime often comes at the cost of other considerations (with safety as the exception). My main concern here is proper cyber security practices. The number of times I've seen cyber security measures abandoned for the sake of convenience—whether to address a breakdown, commission new equipment, or easily access a PLC or server—is staggering. It's not uncommon to find Excel files containing plaintext usernames and passwords for routers, SCADA primary and secondary servers, radios, Windows accounts, and many more, often stored on network-shared locations with minimal access control. It's also very common for passwords to be as simple as "Sitename123", as we will see in an example later.
@@ -176,11 +176,8 @@ for credentials in all_credentials:
                         </div>
                       </div>
                     <p>
-                        After running this script on a redacted version of an actual Citect project (previously used in production), the output was as follows:
+                        Running the script against a test Citect project returns every account configured for auto-login, as a table of file paths, usernames and passwords.
                     </p>
-                    <div class="center-container">
-                        <img src=".\ScriptOutput.webp" alt="Powershell output showing CitectSCADA account details" class="article-image"/>
-                    </div>
                     <p>
                         As you can see, with a simple script I can obtain a significant amount of account login details for the site. Granted, one would need access to the Citect terminal or a copy of the Citect project files, but these aren’t typically top-secret. Contractors often receive entire projects for minor edits, or files might reside on individual endpoints, or even in a shared folder on the PCS dev machine with access granted to the "Everyone" Windows group. Alarmingly, these credentials can persist unchanged for extended periods, sometimes spanning decades, especially in sites with lifespans exceeding 20+ years. I tested this script on Citect 8.4 all the way back to Citect 7.5 with consistent success.
                     </p>
@@ -210,11 +207,8 @@ END
                         </div>
                       </div>
                     <p>
-                        This can then be used to disable commands or hide buttons or inputs in citect by evaluating it by the name of the node in which the equipment is located. Here is an example of using it to hide a command button:
+                        This can then be used to disable commands or hide buttons or inputs in Citect by evaluating it against the node name of the terminal the operator is using, for example to keep a command visible only on the terminals of the area that equipment belongs to.
                     </p>
-                    <div class="center-container">
-                        <img src=".\visability.webp" alt="GetNodeName()<>'Substation1_Terminal'" class="article-image"/>
-                    </div>
                     <h4>User access and password rotation</h4>
                     <p>
                         Some level of password rotation should be implemented in ICS environments, this will at the very least prevent them from being exposed by contractors who have left site as well as ex-employees. If a site has integrated Windows domain accounts into Citect, this access control becomes much easier to manage. Ex-employees can have their access revoked or modified if they have moved to a different area. It also allows for the forcing of password rotation. Although I am unsure of the practicality of this in a production environment, and I have seen it cause authentication issues during comms outages to the OT domain server due to the lack of account caching.
